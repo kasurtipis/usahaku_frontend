@@ -1,19 +1,31 @@
-// app/layout.tsx
-export const metadata = {
-  title: 'Usahaku | Solusi Digital UMKM',
-  description: 'Platform digital untuk membantu UMKM berkembang dengan teknologi modern.',
-  keywords: 'UMKM, website, digitalisasi, usaha kecil, bisnis online',
-};
+import type { Metadata } from 'next'
+import { Inter } from 'next/font/google'
+import './globals.css'
+import Navbar from "./components/Navbar";
+import { NavigationResultTag } from 'next/dist/client/components/segment-cache';
 
-export default function RootLayout({ children }) {
+const inter = Inter({ 
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+})
+
+export const metadata: Metadata = {
+  title: 'Usahaku - Website UMKM',
+  description: 'Website umkm deskripsi',
+}
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
   return (
-    <html lang="id">
+    <html lang="id" className={inter.variable}>
       <body>
-        <header style={{ padding: '1rem', background: '#060d57', color: 'white' }}>
-          <h1>Usahaku</h1>
-        </header>
-        <main>{children}</main>
+        <Navbar />
+        {children}
       </body>
     </html>
-  );
+  )
 }
