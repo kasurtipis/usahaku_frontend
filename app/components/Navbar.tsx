@@ -11,6 +11,11 @@ export default function Navbar() {
               Blog
             </button>
           </Link>
+          <Link href="/syarat-dan-ketentuan">
+            <button className="px-6 py-2 text-blue-600 font-semibold hover:text-blue-700">
+              syar              
+            </button>
+          </Link>
         </div>
       </div>
     </nav>
