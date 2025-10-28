@@ -1,8 +1,6 @@
-import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
-import Navbar from "./components/Navbar";
-import { NavigationResultTag } from 'next/dist/client/components/segment-cache';
+import Navbar from './components/Navbar'
 
 const inter = Inter({ 
   subsets: ['latin'],
@@ -10,16 +8,12 @@ const inter = Inter({
   display: 'swap',
 })
 
-export const metadata: Metadata = {
+export const metadata = {
   title: 'Usahaku - Website UMKM',
   description: 'Website umkm deskripsi',
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }) {
   return (
     <html lang="id" className={inter.variable}>
       <body>

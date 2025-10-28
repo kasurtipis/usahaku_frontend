@@ -1,40 +1,13 @@
-// / app/blog/page.tsx (LIST BLOG PAGE)
 "use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 
-interface Category {
-  id: number;
-  title: string;
-  slug: string;
-}
-
-interface Comment {
-  id: number;
-  username: string;
-  title: string;
-  content: string;
-}
-
-interface Blog {
-  id: number;
-  slug: string;
-  title: string;
-  author: string;
-  content: string;
-  visitor: number;
-  tag: string;
-  created_at: string;
-  category: Category;
-  comments: Comment[];
-}
-
 export default function BlogsPage() {
-  const [blogs, setBlogs] = useState<Blog[]>([]);
+  const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     fetchBlogs();
@@ -61,7 +34,7 @@ export default function BlogsPage() {
     }
   };
 
-  const formatDate = (dateString: string) => {
+  const formatDate = (dateString) => {
     const date = new Date(dateString);
     return date.toLocaleDateString("id-ID", {
       year: "numeric",
@@ -70,7 +43,7 @@ export default function BlogsPage() {
     });
   };
 
-  const truncateContent = (content: string, maxLength: number = 150) => {
+  const truncateContent = (content, maxLength = 150) => {
     if (content.length <= maxLength) return content;
     return content.substr(0, maxLength) + "...";
   };
@@ -109,6 +82,7 @@ export default function BlogsPage() {
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">
       {/* Navbar */}
       <Navbar />
+
       {/* Hero Section */}
       <header className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
@@ -138,13 +112,13 @@ export default function BlogsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {blogs.map((blog) => (
-            <Link href={`/blog/${blog.slug}`} key={blog.id}>
+            <Link href={`/blog/${blog.id}/${blog.slug}`} key={blog.id}>
               <article className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group hover:-translate-y-2 cursor-pointer h-full">
                 {/* Card Header */}
                 <div className="bg-gradient-to-r from-blue-500 to-indigo-600 p-6 text-white">
                   <div className="flex items-center justify-between mb-3">
                     <span className="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs font-semibold">
-                      {blog.category.title}
+                      {blog.category?.title}
                     </span>
                     <div className="flex items-center gap-1 text-sm">
                       <span>👁️</span>
@@ -164,15 +138,16 @@ export default function BlogsPage() {
 
                   {/* Tags */}
                   <div className="flex flex-wrap gap-2 mb-4">
-                    {blog.tag.split(",").map((tag, idx) => (
-                      <span
-                        key={idx}
-                        className="inline-flex items-center gap-1 px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-xs font-medium hover:bg-slate-200 transition"
-                      >
-                        <span>🏷️</span>
-                        {tag.trim()}
-                      </span>
-                    ))}
+                    {blog.tag &&
+                      blog.tag.split(",").map((tag, idx) => (
+                        <span
+                          key={idx}
+                          className="inline-flex items-center gap-1 px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-xs font-medium hover:bg-slate-200 transition"
+                        >
+                          <span>🏷️</span>
+                          {tag.trim()}
+                        </span>
+                      ))}
                   </div>
 
                   {/* Meta Info */}
@@ -183,7 +158,7 @@ export default function BlogsPage() {
                     </div>
                     <div className="flex items-center gap-1 text-sm text-slate-500">
                       <span>💬</span>
-                      <span>{blog.comments.length}</span>
+                      <span>{blog.comments?.length || 0}</span>
                     </div>
                   </div>
 
