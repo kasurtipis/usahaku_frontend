@@ -1,94 +1,60 @@
-"use client";
+import Link from 'next/link';
+import { blogService } from '@/services/blogService';
+import { categoryService } from '@/services/categoryService';
+import BlogCard from '@/components/BlogCard';
+import CategoryCard from '@/components/CategoryCard';
 
-import React from "react";
-import Link from "next/link";
+export default async function HomePage() {
+  const [blogsData, categoriesData] = await Promise.all([
+    blogService.getBlogs({ per_page: 6 }),
+    categoryService.getCategories({ per_page: 4 }),
+  ]);
 
-export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">
-      {/* Navbar */}
-      
-
+    <div className="container mx-auto px-4 py-8">
       {/* Hero Section */}
-      <header className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
-          <div className="text-center">
-            <h1 className="text-6xl font-bold mb-6">Selamat Datang di BlogKu</h1>
-            <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto leading-relaxed">
-              Platform berbagi pengetahuan tentang teknologi, programming, dan pengembangan web. 
-              Baca artikel menarik dari para expert di bidangnya.
-            </p>
-            <Link href="/blog">
-              <button className="inline-flex items-center gap-2 px-8 py-4 bg-white text-blue-600 font-bold rounded-lg hover:bg-blue-50 transition-all transform hover:scale-105">
-                <span>Baca Artikel Sekarang</span>
-                <span>→</span>
-              </button>
-            </Link>
-          </div>
-        </div>
-      </header>
-
-      {/* Features Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-slate-800 mb-4">Mengapa BlogKu?</h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full mx-auto"></div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Feature 1 */}
-          <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all hover:-translate-y-2">
-            <div className="text-4xl mb-4">📚</div>
-            <h3 className="text-xl font-bold text-slate-800 mb-3">Konten Berkualitas</h3>
-            <p className="text-slate-600">
-              Artikel ditulis oleh expert dengan pengalaman bertahun-tahun di industri teknologi.
-            </p>
-          </div>
-
-          {/* Feature 2 */}
-          <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all hover:-translate-y-2">
-            <div className="text-4xl mb-4">💡</div>
-            <h3 className="text-xl font-bold text-slate-800 mb-3">Tips & Trik Praktis</h3>
-            <p className="text-slate-600">
-              Dapatkan tips dan trik langsung yang bisa langsung Anda terapkan dalam project.
-            </p>
-          </div>
-
-          {/* Feature 3 */}
-          <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all hover:-translate-y-2">
-            <div className="text-4xl mb-4">🚀</div>
-            <h3 className="text-xl font-bold text-slate-800 mb-3">Selalu Update</h3>
-            <p className="text-slate-600">
-              Artikel baru setiap minggu mengikuti perkembangan teknologi terkini.
-            </p>
-          </div>
-        </div>
+      <section className="text-center mb-12 py-12 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg">
+        <h1 className="text-5xl font-bold mb-4">Welcome to UsahaKu Blog</h1>
+        <p className="text-xl mb-6">
+          Discover amazing stories and insights from our community
+        </p>
+        <Link
+          href="/blogs"
+          className="inline-block bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition"
+        >
+          Explore Blogs
+        </Link>
       </section>
 
-      {/* CTA Section */}
-      <section className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl font-bold mb-4">Siap untuk Belajar?</h2>
-          <p className="text-xl text-blue-100 mb-8">
-            Jelajahi ribuan artikel menarik dan tingkatkan skill programming Anda hari ini.
-          </p>
-          <Link href="/blog">
-            <button className="px-8 py-4 bg-white text-blue-600 font-bold rounded-lg hover:bg-blue-50 transition-all transform hover:scale-105">
-              Mulai Baca Sekarang
-            </button>
+      {/* Featured Categories */}
+      <section className="mb-12">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-3xl font-bold">Popular Categories</h2>
+          <Link href="/categories" className="text-blue-600 hover:underline">
+            View All →
           </Link>
         </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {categoriesData.data.map((category) => (
+            <CategoryCard key={category.id} category={category} />
+          ))}
+        </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-slate-800 text-white py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h3 className="text-2xl font-bold mb-2">BlogKu</h3>
-          <p className="text-slate-400">
-            Platform berbagi pengetahuan teknologi © 2024
-          </p>
+      {/* Latest Blogs */}
+      <section>
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-3xl font-bold">Latest Posts</h2>
+          <Link href="/blogs" className="text-blue-600 hover:underline">
+            View All →
+          </Link>
         </div>
-      </footer>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {blogsData.data.map((blog) => (
+            <BlogCard key={blog.id} blog={blog} />
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
