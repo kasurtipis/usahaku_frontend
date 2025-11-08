@@ -8,7 +8,18 @@ interface BlogDetailPageProps {
 }
 
 export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
-  const blog = await blogService.getBlogById(Number(params.id));
+
+ // Pastikan kita menunggu Promise params
+  const resolvedParams = await params;
+
+  // Ambil ID-nya
+  const id = Number(resolvedParams.id);
+  if (isNaN(id)) {
+    throw new Error(`Invalid blog ID: ${resolvedParams.id}`);
+  }
+
+  // Ambil data blog
+  const blog = await blogService.getBlogById(id);
 
   return (
     <div className="container mx-auto px-4 py-8">
